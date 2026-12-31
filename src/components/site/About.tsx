@@ -19,7 +19,7 @@ export function About() {
   }, []);
 
   return (
-    <section ref={ref as React.Ref<HTMLElement>} id="sobre" className={`relative bg-brand-brown text-white overflow-hidden transition-all duration-700 ${visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}>
+    <section ref={ref as React.Ref<HTMLElement>} id="sobre" className={`relative bg-brand-brown-deep text-white overflow-hidden transition-all duration-700 ${visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}>
       <div className="container mx-auto grid md:grid-cols-2 gap-10 md:gap-16 items-center px-4 py-16 md:py-24">
         {/* Photo of Izabeli that blends into the brown background */}
         <div className="relative">
@@ -42,7 +42,7 @@ export function About() {
               className="absolute inset-0"
               style={{
                 background:
-                  "linear-gradient(90deg, transparent 55%, var(--brand-brown) 100%), linear-gradient(180deg, transparent 65%, var(--brand-brown) 100%)",
+                  "linear-gradient(90deg, transparent 55%, var(--brand-brown-deep) 100%), linear-gradient(180deg, transparent 65%, var(--brand-brown-deep) 100%)",
               }}
             />
           </div>
@@ -54,7 +54,7 @@ export function About() {
           <p className="mt-8 text-lg md:text-xl font-serif text-brand-gold-soft">
             Olá, eu sou Izabeli Silva!
           </p>
-          <div className="mt-4 flex flex-col gap-4 text-sm md:text-base leading-relaxed text-white/90 font-light">
+          <div className="mt-4 flex flex-col gap-4 text-base leading-relaxed text-white">
             <p>
               Tenho 22 anos e atuo na área da beleza há 5 anos, sempre buscando oferecer o melhor para minhas clientes. Sou especialista em alongamento de unhas e esmaltação, dedicada a transformar unhas em verdadeiras obras de arte com cuidado, qualidade e atenção aos detalhes.
             </p>
