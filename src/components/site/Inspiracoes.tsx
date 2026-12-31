@@ -17,15 +17,15 @@ type Item = {
 };
 
 const items: Item[] = [
-  { src: nails1, className: "col-span-3 row-span-3 col-start-1 row-start-1 rotate-[-3deg]", dimmed: false },
-  { src: nails9, className: "col-span-3 row-span-3 col-start-3 row-start-1 rotate-[2deg]", dimmed: true },
-  { src: nails3, className: "col-span-4 row-span-4 col-start-5 row-start-2 rotate-[1deg]", dimmed: false },
-  { src: nails4, className: "col-span-3 row-span-3 col-start-2 row-start-4 rotate-[-2deg]", dimmed: true },
-  { src: nails5, className: "col-span-3 row-span-3 col-start-9 row-start-1 rotate-[3deg]", dimmed: true },
-  { src: nails6, className: "col-span-3 row-span-3 col-start-9 row-start-4 rotate-[-2deg]", dimmed: false },
-  { src: nails7, className: "col-span-3 row-span-3 col-start-1 row-start-7 rotate-[2deg]", dimmed: true },
-  { src: nails8, className: "col-span-3 row-span-3 col-start-5 row-start-6 rotate-[-1deg]", dimmed: false },
-  { src: nails10, className: "col-span-3 row-span-3 col-start-9 row-start-7 rotate-[2deg]", dimmed: true },
+  { src: nails1, className: "col-span-2 md:col-span-3 md:row-span-3 md:col-start-1 md:row-start-1 md:rotate-[-3deg]", dimmed: false },
+  { src: nails9, className: "md:col-span-3 md:row-span-3 md:col-start-3 md:row-start-1 md:rotate-[2deg]", dimmed: true },
+  { src: nails3, className: "md:col-span-4 md:row-span-4 md:col-start-5 md:row-start-2 md:rotate-[1deg]", dimmed: false },
+  { src: nails4, className: "md:col-span-3 md:row-span-3 md:col-start-2 md:row-start-4 md:rotate-[-2deg]", dimmed: true },
+  { src: nails5, className: "md:col-span-3 md:row-span-3 md:col-start-9 md:row-start-1 md:rotate-[3deg]", dimmed: true },
+  { src: nails6, className: "md:col-span-3 md:row-span-3 md:col-start-9 md:row-start-4 md:rotate-[-2deg]", dimmed: false },
+  { src: nails7, className: "md:col-span-3 md:row-span-3 md:col-start-1 md:row-start-7 md:rotate-[2deg]", dimmed: true },
+  { src: nails8, className: "md:col-span-3 md:row-span-3 md:col-start-5 md:row-start-6 md:rotate-[-1deg]", dimmed: false },
+  { src: nails10, className: "md:col-span-3 md:row-span-3 md:col-start-9 md:row-start-7 md:rotate-[2deg]", dimmed: true },
 ];
 
 export function Inspiracoes() {
@@ -35,7 +35,7 @@ export function Inspiracoes() {
         <h2 className="font-serif text-4xl md:text-5xl">Inspirações</h2>
         <div className="mt-3 h-px w-full max-w-md bg-white/60" />
 
-        <div className="mt-12 grid grid-cols-11 auto-rows-[70px] md:auto-rows-[90px] gap-3">
+        <div className="mt-12 grid grid-cols-2 auto-rows-[180px] gap-3 md:grid-cols-11 md:auto-rows-[90px]">
           {items.map((it, i) => (
             <figure
               key={i}
@@ -46,7 +46,7 @@ export function Inspiracoes() {
                 alt={`Trabalho de nail designer da Izabeli Nails em Barueri — foto ${i + 1}`}
                 loading="lazy"
                 className={`size-full object-cover transition-all duration-500 ease-out group-hover:scale-110 group-hover:saturate-150 group-hover:brightness-110 ${
-                  it.dimmed ? "saturate-0 brightness-90 opacity-70" : "saturate-100"
+                  it.dimmed ? "md:saturate-0 md:brightness-90 md:opacity-70" : "saturate-100"
                 } group-hover:opacity-100`}
               />
               <div className="pointer-events-none absolute inset-0 ring-0 ring-brand-gold transition-all duration-300 group-hover:ring-2 group-hover:shadow-gold rounded-lg" />
