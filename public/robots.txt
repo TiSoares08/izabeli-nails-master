@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://izabelinails.com.br/sitemap.xml
+Sitemap: https://izabelinails.netlify.app/sitemap.xml

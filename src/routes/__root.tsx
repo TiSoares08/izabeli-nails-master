@@ -73,7 +73,7 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
 }
 
 // Troque aqui se o endereço do site mudar (domínio próprio ou Netlify).
-const SITE_URL = "https://izabelinails.com.br";
+const SITE_URL = "https://izabelinails.netlify.app";
 const OG_IMAGE = `${SITE_URL}/og-image.jpg`;
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
