@@ -136,9 +136,10 @@ function Calendar({
   onSelect: (d: string) => void;
   ocupadosPorDia: Record<string, Intervalo[]>;
 }) {
-  const today = new Date();
-  today.setHours(0, 0, 0, 0);
-  const [view, setView] = useState(new Date(today.getFullYear(), today.getMonth(), 1));
+  // "Hoje" sempre pelo fuso de São Paulo, qualquer que seja o fuso do aparelho
+  const hojeSP = agoraSaoPaulo().dia;
+  const [anoHoje, mesHoje] = hojeSP.split("-").map(Number);
+  const [view, setView] = useState(new Date(anoHoje, mesHoje - 1, 1));
 
   const year = view.getFullYear();
   const month = view.getMonth();
@@ -164,8 +165,9 @@ function Calendar({
         {Array.from({ length: firstDay }).map((_, i) => <span key={`e-${i}`} />)}
         {Array.from({ length: daysInMonth }).map((_, i) => {
           const date = new Date(year, month, i + 1);
-          const key = formatDate(date);
-          const isPast = date < today;
+          // Monta a data direto do calendário, sem converter fuso (evita cair no dia anterior)
+          const key = `${year}-${String(month + 1).padStart(2, "0")}-${String(i + 1).padStart(2, "0")}`;
+          const isPast = key < hojeSP;
           const isSunday = date.getDay() === 0;
           const isSelected = key === selected;
           const intervalos = ocupadosPorDia[key] ?? [];
