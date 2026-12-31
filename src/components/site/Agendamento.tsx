@@ -204,6 +204,7 @@ type Confirmacao = {
   data: string;
   horario: string;
   preco?: number;
+  whatsappUrl: string;
 };
 
 export function Agendamento() {
@@ -317,22 +318,32 @@ export function Agendamento() {
     }
   }, [form.horario, horariosDodia.join(",")]);
 
-  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const dataFormatada = form.data
       ? new Date(form.data + "T12:00:00").toLocaleDateString("pt-BR")
       : "";
 
-    // Salva no Supabase para bloquear o horário imediatamente
-    await supabase.from("agendamentos").insert({
-      nome: form.nome,
-      telefone: form.telefone,
-      procedimento: form.procedimento,
-      data: form.data,
-      horario: form.horario,
-      duracao,
-      observacoes: form.observacoes,
-    });
+    const precoLinha = preco !== undefined ? `\n💰 *Valor:* R$ ${preco},00` : "";
+    const mensagem = `Olá Izabeli! Gostaria de agendar um horário.\n\n📋 *Procedimento:* ${form.procedimento}\n✨ *Tipo:* ${form.tipo}${precoLinha}\n📅 *Data:* ${dataFormatada}\n🕐 *Horário:* ${form.horario}\n👤 *Nome:* ${form.nome}\n📱 *Telefone:* ${form.telefone}${form.observacoes ? `\n📝 *Observações:* ${form.observacoes}` : ""}`;
+    const whatsappUrl = `https://wa.me/5511932792798?text=${encodeURIComponent(mensagem)}`;
+
+    // Salva no Supabase para bloquear o horário. Não esperamos a resposta aqui:
+    // o pedido já sai agora, e o WhatsApp abre logo em seguida, ainda dentro do toque da cliente.
+    supabase
+      .from("agendamentos")
+      .insert({
+        nome: form.nome,
+        telefone: form.telefone,
+        procedimento: form.procedimento,
+        data: form.data,
+        horario: form.horario,
+        duracao,
+        observacoes: form.observacoes,
+      })
+      .then(({ error }) => {
+        if (error) console.error("Erro ao salvar agendamento:", error);
+      });
 
     // Cria evento no Google Calendar via Edge Function (keepalive garante que termina mesmo abrindo WhatsApp)
     fetch("https://msqriuvzpixjjrhuqifb.supabase.co/functions/v1/criar-evento-calendar", {
@@ -351,7 +362,11 @@ export function Agendamento() {
         duracao: duracao,
         observacoes: form.observacoes,
       }),
-    });
+    }).catch((err) => console.error("Erro ao criar evento na agenda:", err));
+
+    // Abre o WhatsApp sem esperar nada antes. Se o navegador (ex.: iPhone) abrir uma espera
+    // antes disso, ele bloqueia a nova aba e a mensagem nunca chega à Izabeli.
+    window.open(whatsappUrl, "_blank", "noopener,noreferrer");
 
     setIntervalosSupabase((prev) => {
       const novos = { ...prev };
@@ -360,15 +375,6 @@ export function Agendamento() {
       return novos;
     });
 
-    const precoLinha = preco !== undefined ? `\n💰 *Valor:* R$ ${preco},00` : "";
-    const mensagem = `Olá Izabeli! Gostaria de agendar um horário.\n\n📋 *Procedimento:* ${form.procedimento}\n✨ *Tipo:* ${form.tipo}${precoLinha}\n📅 *Data:* ${dataFormatada}\n🕐 *Horário:* ${form.horario}\n👤 *Nome:* ${form.nome}\n📱 *Telefone:* ${form.telefone}${form.observacoes ? `\n📝 *Observações:* ${form.observacoes}` : ""}`;
-
-    window.open(
-      `https://wa.me/5511932792798?text=${encodeURIComponent(mensagem)}`,
-      "_blank",
-      "noopener,noreferrer",
-    );
-
     setConfirmacao({
       nome: form.nome,
       procedimento: form.procedimento,
@@ -376,6 +382,7 @@ export function Agendamento() {
       data: dataFormatada,
       horario: form.horario,
       preco,
+      whatsappUrl,
     });
   };
 
@@ -387,8 +394,17 @@ export function Agendamento() {
         <div className="container relative mx-auto flex min-h-[60vh] items-center justify-center px-4 py-16">
           <div className="w-full max-w-md rounded-3xl border border-brand-gold/50 bg-white p-8 shadow-soft text-center animate-in fade-in slide-in-from-bottom-4 duration-500">
             <CheckCircle2 className="mx-auto size-16 text-brand-gold mb-4" strokeWidth={1.5} />
-            <h3 className="font-serif text-3xl text-foreground">Agendamento enviado!</h3>
-            <p className="mt-2 text-sm text-foreground/60">Sua solicitação foi enviada pelo WhatsApp. Aguarde a confirmação da Izabeli 💅</p>
+            <h3 className="font-serif text-3xl text-foreground">Quase lá!</h3>
+            <p className="mt-2 text-sm text-foreground/60">Toque em enviar no WhatsApp para a Izabeli receber seu pedido. Depois é só aguardar a confirmação dela 💅</p>
+            <a
+              href={confirmacao.whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#25D366] px-6 py-3 text-sm font-semibold text-white transition-all hover:-translate-y-0.5"
+            >
+              <MessageCircle className="size-4" />
+              O WhatsApp não abriu? Toque aqui
+            </a>
 
             <div className="mt-6 rounded-2xl bg-brand-cream/70 border border-brand-gold/30 p-5 text-left space-y-2.5 text-sm">
               <div className="flex justify-between">
